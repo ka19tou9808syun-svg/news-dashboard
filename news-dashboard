@@ -5,47 +5,76 @@
 <title>Daily News Dashboard</title>
 
 <style>
+
 body{
-font-family:sans-serif;
-margin:40px;
-background:#f5f5f5;
+font-family: -apple-system, BlinkMacSystemFont;
+background:#f2f2f2;
+margin:20px;
 }
 
-.section{
+h1{
+text-align:center;
+}
+
+.container{
+display:grid;
+grid-template-columns:1fr;
+gap:20px;
+max-width:800px;
+margin:auto;
+}
+
+.card{
 background:white;
 padding:20px;
-margin-bottom:30px;
 border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
 }
 
-h2{
-border-bottom:2px solid #ddd;
-padding-bottom:5px;
+.card h2{
+margin-top:0;
+border-bottom:1px solid #ddd;
+padding-bottom:6px;
 }
 
 li{
 margin:8px 0;
 }
+
+a{
+text-decoration:none;
+color:#0066cc;
+}
+
+a:hover{
+text-decoration:underline;
+}
+
 </style>
+
 </head>
 
 <body>
 
-<h1>Daily World News</h1>
+<h1>Daily News Dashboard</h1>
 
-<div class="section">
+<div class="container">
+
+<div class="card">
 <h2>🌍 NYTimes</h2>
 <ul id="nyt"></ul>
 </div>
 
-<div class="section">
+<div class="card">
 <h2>🇯🇵 NHK</h2>
 <ul id="nhk"></ul>
 </div>
 
-<div class="section">
+<div class="card">
 <h2>🇨🇳 BBC Chinese</h2>
 <ul id="bbc"></ul>
+</div>
+
 </div>
 
 <script>
@@ -55,8 +84,8 @@ async function loadRSS(url, elementId){
 const api =
 "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(url)
 
-const res = await fetch(api)
-const data = await res.json()
+const response = await fetch(api)
+const data = await response.json()
 
 const list = document.getElementById(elementId)
 
@@ -73,11 +102,20 @@ list.appendChild(li)
 
 }
 
-loadRSS("https://rss.nytimes.com/services/xml/rss/nyt/World.xml","nyt")
+loadRSS(
+"https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+"nyt"
+)
 
-loadRSS("https://www3.nhk.or.jp/rss/news/cat0.xml","nhk")
+loadRSS(
+"https://www3.nhk.or.jp/rss/news/cat0.xml",
+"nhk"
+)
 
-loadRSS("https://feeds.bbci.co.uk/zhongwen/simp/rss.xml","bbc")
+loadRSS(
+"https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+"bbc"
+)
 
 </script>
 
