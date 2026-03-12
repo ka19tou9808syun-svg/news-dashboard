@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Daily News Dashboard</title>
+
+<style>
+body{
+font-family:sans-serif;
+margin:40px;
+background:#f5f5f5;
+}
+
+.section{
+background:white;
+padding:20px;
+margin-bottom:30px;
+border-radius:10px;
+}
+
+h2{
+border-bottom:2px solid #ddd;
+padding-bottom:5px;
+}
+
+li{
+margin:8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Daily World News</h1>
+
+<div class="section">
+<h2>🌍 NYTimes</h2>
+<ul id="nyt"></ul>
+</div>
+
+<div class="section">
+<h2>🇯🇵 NHK</h2>
+<ul id="nhk"></ul>
+</div>
+
+<div class="section">
+<h2>🇨🇳 BBC Chinese</h2>
+<ul id="bbc"></ul>
+</div>
+
+<script>
+
+async function loadRSS(url, elementId){
+
+const api =
+"https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(url)
+
+const res = await fetch(api)
+const data = await res.json()
+
+const list = document.getElementById(elementId)
+
+data.items.slice(0,5).forEach(item => {
+
+const li = document.createElement("li")
+
+li.innerHTML =
+`<a href="${item.link}" target="_blank">${item.title}</a>`
+
+list.appendChild(li)
+
+})
+
+}
+
+loadRSS("https://rss.nytimes.com/services/xml/rss/nyt/World.xml","nyt")
+
+loadRSS("https://www3.nhk.or.jp/rss/news/cat0.xml","nhk")
+
+loadRSS("https://feeds.bbci.co.uk/zhongwen/simp/rss.xml","bbc")
+
+</script>
+
+</body>
+</html>
